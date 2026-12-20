@@ -1,0 +1,481 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "category_id": 1,
+      "fullname": "Mì gói & Thực phẩm khô",
+      "description": "Mì ăn liền, phở gói, gạo, bún miến khô dùng hằng ngày"
+    },
+    {
+      "category_id": 2,
+      "fullname": "Nước giải khát",
+      "description": "Nước ngọt có ga, trà đóng chai, nước tăng lực, nước suối"
+    },
+    {
+      "category_id": 3,
+      "fullname": "Sữa & Đồ uống nóng",
+      "description": "Sữa tươi, sữa đặc, cà phê hòa tan, sữa lúa mạch"
+    },
+    {
+      "category_id": 4,
+      "fullname": "Gia vị & Dầu ăn",
+      "description": "Dầu ăn, nước mắm, nước tương, đường, muối, hạt nêm"
+    },
+    {
+      "category_id": 5,
+      "fullname": "Bánh kẹo & Ăn vặt",
+      "description": "Bánh ngọt, bánh quy, snack khoai tây, hạt rang"
+    },
+    {
+      "category_id": 6,
+      "fullname": "Hóa mỹ phẩm & Giặt giũ",
+      "description": "Nước rửa chén, bột giặt, dầu gội, kem đánh răng"
+    },
+    {
+      "category_id": 7,
+      "fullname": "Đồ dùng gia đình",
+      "description": "Giấy vệ sinh, khăn giấy rút, pin, túi đựng rác"
+    }
+  ],
+  "products": [
+    {
+      "product_id": 1,
+      "category_id": 1,
+      "fullname": "Mì Hảo Hảo Tôm Chua Cay",
+      "description": "Gói 75g - Hương vị tôm chua cay đậm đà quen thuộc",
+      "price": 4500,
+      "stock_quantity": 120,
+      "image_url": "th_001.svg"
+    },
+    {
+      "product_id": 2,
+      "category_id": 1,
+      "fullname": "Mì Omachi Xốt Bò Hầm",
+      "description": "Gói 80g - Sợi mì khoai tây dai ngon, sốt bò hầm",
+      "price": 9000,
+      "stock_quantity": 80,
+      "image_url": "th_002.svg"
+    },
+    {
+      "product_id": 3,
+      "category_id": 1,
+      "fullname": "Phở Đệ Nhất Bò",
+      "description": "Gói 65g - Bánh phở mềm dai, nước dùng bò thơm ngon",
+      "price": 10000,
+      "stock_quantity": 60,
+      "image_url": "th_003.svg"
+    },
+    {
+      "product_id": 4,
+      "category_id": 1,
+      "fullname": "Gạo ST25 Túi 5kg",
+      "description": "Túi 5kg - Gạo thơm hạt dài, cơm dẻo ngọt tự nhiên",
+      "price": 165000,
+      "stock_quantity": 25,
+      "image_url": "th_004.svg"
+    },
+    {
+      "product_id": 5,
+      "category_id": 2,
+      "fullname": "Coca-Cola Lon 330ml",
+      "description": "Lon 330ml - Nước ngọt có ga giải khát sảng khoái",
+      "price": 10000,
+      "stock_quantity": 96,
+      "image_url": "th_005.svg"
+    },
+    {
+      "product_id": 6,
+      "category_id": 2,
+      "fullname": "Nước tăng lực Red Bull",
+      "description": "Lon 250ml - Bổ sung năng lượng, tỉnh táo tức thì",
+      "price": 12000,
+      "stock_quantity": 72,
+      "image_url": "th_006.svg"
+    },
+    {
+      "product_id": 7,
+      "category_id": 2,
+      "fullname": "Trà xanh Không Độ 455ml",
+      "description": "Chai 455ml - Trà xanh tự nhiên vị chanh mát lạnh",
+      "price": 10000,
+      "stock_quantity": 85,
+      "image_url": "th_007.svg"
+    },
+    {
+      "product_id": 8,
+      "category_id": 2,
+      "fullname": "Nước suối Aquafina 500ml",
+      "description": "Chai 500ml - Nước tinh khiết đóng chai tiện lợi",
+      "price": 5000,
+      "stock_quantity": 150,
+      "image_url": "th_008.svg"
+    },
+    {
+      "product_id": 9,
+      "category_id": 3,
+      "fullname": "Sữa tươi Vinamilk 1L",
+      "description": "Hộp 1L - Sữa tươi tiệt trùng có đường giàu canxi",
+      "price": 36000,
+      "stock_quantity": 40,
+      "image_url": "th_009.svg"
+    },
+    {
+      "product_id": 10,
+      "category_id": 3,
+      "fullname": "Sữa đặc Ông Thọ Đỏ",
+      "description": "Lon 380g - Sữa đặc có đường thơm béo pha cà phê",
+      "price": 23000,
+      "stock_quantity": 55,
+      "image_url": "th_010.svg"
+    },
+    {
+      "product_id": 11,
+      "category_id": 3,
+      "fullname": "Cà phê sữa G7 3in1",
+      "description": "Bịch 20 gói - Cà phê hòa tan đậm vị, tiện lợi",
+      "price": 58000,
+      "stock_quantity": 35,
+      "image_url": "th_011.svg"
+    },
+    {
+      "product_id": 12,
+      "category_id": 3,
+      "fullname": "Sữa Milo Lốc 4 hộp",
+      "description": "Lốc 4x180ml - Sữa lúa mạch năng lượng cho bé",
+      "price": 29000,
+      "stock_quantity": 48,
+      "image_url": "th_012.svg"
+    },
+    {
+      "product_id": 13,
+      "category_id": 4,
+      "fullname": "Dầu ăn Neptune 1L",
+      "description": "Chai 1L - Dầu thực vật thượng hạng, chiên xào ngon",
+      "price": 59000,
+      "stock_quantity": 32,
+      "image_url": "th_013.svg"
+    },
+    {
+      "product_id": 14,
+      "category_id": 4,
+      "fullname": "Nước mắm Nam Ngư 750ml",
+      "description": "Chai 750ml - Nước mắm cá cơm thơm ngon đậm vị",
+      "price": 48000,
+      "stock_quantity": 40,
+      "image_url": "th_014.svg"
+    },
+    {
+      "product_id": 15,
+      "category_id": 4,
+      "fullname": "Nước tương Chinsu 500ml",
+      "description": "Chai 500ml - Nước tương đậu nành thơm dịu dễ ăn",
+      "price": 24000,
+      "stock_quantity": 50,
+      "image_url": "th_015.svg"
+    },
+    {
+      "product_id": 16,
+      "category_id": 4,
+      "fullname": "Đường trắng Biên Hòa 1kg",
+      "description": "Gói 1kg - Đường tinh luyện sạch, hạt trắng đều",
+      "price": 28000,
+      "stock_quantity": 60,
+      "image_url": "th_016.svg"
+    },
+    {
+      "product_id": 17,
+      "category_id": 5,
+      "fullname": "Bánh Orion ChocoPie",
+      "description": "Hộp 12 cái - Bánh socola nhân kem marshmallow",
+      "price": 55000,
+      "stock_quantity": 30,
+      "image_url": "th_017.svg"
+    },
+    {
+      "product_id": 18,
+      "category_id": 5,
+      "fullname": "Snack khoai tây O'Star",
+      "description": "Gói 56g - Khoai tây chiên giòn rụm vị tự nhiên",
+      "price": 12000,
+      "stock_quantity": 70,
+      "image_url": "th_018.svg"
+    },
+    {
+      "product_id": 19,
+      "category_id": 5,
+      "fullname": "Bánh quy Oreo Vani",
+      "description": "Cây 119g - Bánh quy socola kẹp kem vani thơm ngon",
+      "price": 16000,
+      "stock_quantity": 65,
+      "image_url": "th_019.svg"
+    },
+    {
+      "product_id": 20,
+      "category_id": 5,
+      "fullname": "Hạt hướng dương rang",
+      "description": "Gói 150g - Hạt mẩy giòn thơm thích hợp nhâm nhi",
+      "price": 18000,
+      "stock_quantity": 45,
+      "image_url": "th_020.svg"
+    },
+    {
+      "product_id": 21,
+      "category_id": 6,
+      "fullname": "Nước rửa chén Sunlight 750g",
+      "description": "Chai 750g - Hương chanh tươi sạch nhanh dầu mỡ",
+      "price": 32000,
+      "stock_quantity": 42,
+      "image_url": "th_021.svg"
+    },
+    {
+      "product_id": 22,
+      "category_id": 6,
+      "fullname": "Bột giặt OMO Đỏ 2.7kg",
+      "description": "Túi 2.7kg - Giặt sạch vết bẩn cứng đầu, lưu hương",
+      "price": 125000,
+      "stock_quantity": 20,
+      "image_url": "th_022.svg"
+    },
+    {
+      "product_id": 23,
+      "category_id": 6,
+      "fullname": "Dầu gội Clear Bạc Hà 630g",
+      "description": "Chai 630g - Sạch gàu mát lạnh sảng khoái dài lâu",
+      "price": 168000,
+      "stock_quantity": 18,
+      "image_url": "th_023.svg"
+    },
+    {
+      "product_id": 24,
+      "category_id": 6,
+      "fullname": "Kem đánh răng Colgate 225g",
+      "description": "Tuýp 225g - Ngừa sâu răng, hơi thở thơm mát",
+      "price": 38000,
+      "stock_quantity": 50,
+      "image_url": "th_024.svg"
+    },
+    {
+      "product_id": 25,
+      "category_id": 7,
+      "fullname": "Giấy vệ sinh Pulppy 10 cuộn",
+      "description": "Lốc 10 cuộn - Giấy 2 lớp mềm mại, an toàn da",
+      "price": 78000,
+      "stock_quantity": 28,
+      "image_url": "th_025.svg"
+    },
+    {
+      "product_id": 26,
+      "category_id": 7,
+      "fullname": "Khăn giấy rút Bless You",
+      "description": "Gói 250 tờ - Khăn giấy lụa mịn dùng bàn ăn",
+      "price": 22000,
+      "stock_quantity": 55,
+      "image_url": "th_026.svg"
+    },
+    {
+      "product_id": 27,
+      "category_id": 7,
+      "fullname": "Pin AA Energizer vỉ 4 viên",
+      "description": "Vỉ 4 viên - Pin kiềm bền bỉ cho điều khiển, đồng hồ",
+      "price": 45000,
+      "stock_quantity": 34,
+      "image_url": "th_027.svg"
+    },
+    {
+      "product_id": 28,
+      "category_id": 7,
+      "fullname": "Túi rác tự hủy 3 cuộn",
+      "description": "Lốc 3 cuộn - Dẻo dai, kích thước trung tiện dụng",
+      "price": 30000,
+      "stock_quantity": 60,
+      "image_url": "th_028.svg"
+    }
+  ],
+  "customers": [
+    {
+      "customer_id": 1,
+      "fullname": "Nguyễn Văn Hùng",
+      "phone": "0909123456",
+      "email": "hung@example.com",
+      "address": "12 Nguyễn Huệ, Quận 1, TP.HCM"
+    },
+    {
+      "customer_id": 2,
+      "fullname": "Trần Thị Lan",
+      "phone": "0918234567",
+      "email": "lan@example.com",
+      "address": "45 Lê Lợi, Cao Lãnh, Đồng Tháp"
+    },
+    {
+      "customer_id": 3,
+      "fullname": "Lê Minh Tuấn",
+      "phone": "0937345678",
+      "email": "tuan@example.com",
+      "address": "78 Trần Hưng Đạo, Cần Thơ"
+    },
+    {
+      "customer_id": 4,
+      "fullname": "Phạm Ngọc Mai",
+      "phone": "0976456789",
+      "email": "mai@example.com",
+      "address": "19 Hùng Vương, Mỹ Tho, Tiền Giang"
+    },
+    {
+      "customer_id": 5,
+      "fullname": "Võ Hoàng Nam",
+      "phone": "0985567890",
+      "email": "nam@example.com",
+      "address": "102 Nguyễn Trãi, TP.HCM"
+    },
+    {
+      "customer_id": 6,
+      "fullname": "Đặng Thùy Linh",
+      "phone": "0944678901",
+      "email": "linh@example.com",
+      "address": "33 Lý Thường Kiệt, Biên Hòa"
+    },
+    {
+      "customer_id": 7,
+      "fullname": "Bùi Quốc Bảo",
+      "phone": "0963789012",
+      "email": "bao@example.com",
+      "address": "88 Hai Bà Trưng, Đà Nẵng"
+    },
+    {
+      "customer_id": 8,
+      "fullname": "Huỳnh Thị Thảo",
+      "phone": "0922890123",
+      "email": "thao@example.com",
+      "address": "56 Cách Mạng Tháng 8, Bến Tre"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": 1,
+      "customer_id": 1,
+      "total_amount": 210000,
+      "status": "Delivered",
+      "shipping_address": "12 Nguyễn Huệ, Quận 1, TP.HCM",
+      "orderdate": "2026-12-10 08:30:00",
+      "fullname": "Nguyễn Văn Hùng",
+      "phone_number": "0909123456",
+      "note": "Giao trước 10h"
+    },
+    {
+      "order_id": 2,
+      "customer_id": 2,
+      "total_amount": 134000,
+      "status": "Delivered",
+      "shipping_address": "45 Lê Lợi, Cao Lãnh, Đồng Tháp",
+      "orderdate": "2026-12-12 14:15:00",
+      "fullname": "Trần Thị Lan",
+      "phone_number": "0918234567",
+      "note": "Bỏ bao nilon riêng"
+    },
+    {
+      "order_id": 3,
+      "customer_id": 3,
+      "total_amount": 198000,
+      "status": "Pending",
+      "shipping_address": "78 Trần Hưng Đạo, Cần Thơ",
+      "orderdate": "2026-12-15 09:00:00",
+      "fullname": "Lê Minh Tuấn",
+      "phone_number": "0937345678",
+      "note": "Gọi trước khi giao"
+    },
+    {
+      "order_id": 4,
+      "customer_id": 4,
+      "total_amount": 91000,
+      "status": "Shipped",
+      "shipping_address": "19 Hùng Vương, Mỹ Tho, Tiền Giang",
+      "orderdate": "2026-12-18 16:40:00",
+      "fullname": "Phạm Ngọc Mai",
+      "phone_number": "0976456789",
+      "note": "Khách quen"
+    },
+    {
+      "order_id": 5,
+      "customer_id": 5,
+      "total_amount": 165000,
+      "status": "Delivered",
+      "shipping_address": "102 Nguyễn Trãi, TP.HCM",
+      "orderdate": "2026-12-19 11:20:00",
+      "fullname": "Võ Hoàng Nam",
+      "phone_number": "0985567890",
+      "note": "Để trước cổng"
+    }
+  ],
+  "order_items": [
+    {
+      "order_item_id": 1,
+      "order_id": 1,
+      "product_id": 1,
+      "quantity": 10,
+      "price_at_time": 4500
+    },
+    {
+      "order_item_id": 2,
+      "order_id": 1,
+      "product_id": 4,
+      "quantity": 1,
+      "price_at_time": 165000
+    },
+    {
+      "order_item_id": 3,
+      "order_id": 2,
+      "product_id": 9,
+      "quantity": 2,
+      "price_at_time": 36000
+    },
+    {
+      "order_item_id": 4,
+      "order_id": 2,
+      "product_id": 13,
+      "quantity": 1,
+      "price_at_time": 59000
+    },
+    {
+      "order_item_id": 5,
+      "order_id": 3,
+      "product_id": 17,
+      "quantity": 1,
+      "price_at_time": 55000
+    },
+    {
+      "order_item_id": 6,
+      "order_id": 3,
+      "product_id": 21,
+      "quantity": 2,
+      "price_at_time": 32000
+    },
+    {
+      "order_item_id": 7,
+      "order_id": 3,
+      "product_id": 25,
+      "quantity": 1,
+      "price_at_time": 78000
+    },
+    {
+      "order_item_id": 8,
+      "order_id": 4,
+      "product_id": 10,
+      "quantity": 2,
+      "price_at_time": 23000
+    },
+    {
+      "order_item_id": 9,
+      "order_id": 4,
+      "product_id": 27,
+      "quantity": 1,
+      "price_at_time": 45000
+    },
+    {
+      "order_item_id": 10,
+      "order_id": 5,
+      "product_id": 4,
+      "quantity": 1,
+      "price_at_time": 165000
+    }
+  ]
+}

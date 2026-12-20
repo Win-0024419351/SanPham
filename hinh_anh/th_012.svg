@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <linearGradient id="item" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="24" fill="url(#bg)"/>
+  <ellipse cx="150" cy="258" rx="74" ry="11" fill="#0f172a" opacity="0.1"/>
+  <polygon points="88,82 150,48 212,82 212,246 88,246" fill="url(#item)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="150,48 212,82 150,92 88,82" fill="#ffffff" opacity="0.28"/>
+  <circle cx="150" cy="60" r="9" fill="#78350f"/>
+  <rect x="88" y="114" width="124" height="84" fill="#ffffff" opacity="0.95"/>
+  <text x="150" y="150" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="900" fill="#14532d">MILO</text>
+  <text x="150" y="174" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#475569">Lốc 4 hộp</text>
+  <rect x="114" y="210" width="72" height="22" rx="11" fill="#78350f"/>
+  <text x="150" y="225" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="800" fill="#ffffff">4x180ml</text>
+  <rect x="206" y="18" width="76" height="28" rx="14" fill="#ffffff" opacity="0.92"/>
+  <text x="244" y="37" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#14532d">4x180ml</text>
+</svg>

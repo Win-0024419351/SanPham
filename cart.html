@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tạp Hoá 24H" />
+    <title>Chọn mua &amp; Tính tiền - Tạp Hoá 24H</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+
+    <link href="./bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="./css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <div id="appSidebarMount"></div>
+
+        <div class="app-main">
+            <div id="appTopbarMount"></div>
+
+            <main class="app-content">
+                <!-- Khối tóm tắt nhanh & bộ lọc thân thiện điện thoại -->
+                <div class="card-elevated p-3 mb-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-0">Chọn hàng tạp hoá cần mua</h5>
+                            <div class="small text-muted">Chạm vào món hàng để chọn mua, tăng/giảm số lượng, lưu hóa đơn hoặc in phiếu ngay.</div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span id="lblProductCount" class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill d-inline-flex align-items-center">0 sản phẩm</span>
+                            <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#orderHistoryModal" onclick="window.CartPage.renderOrderHistory()">
+                                <i class="bi bi-clock-history me-1"></i>Lịch sử (<span id="lblOrderHistoryCount">0</span>)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="window.CartPage.clearCartOnCartPage()">
+                                <i class="bi bi-trash3 me-1"></i>Bỏ chọn hết
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="txtSearch" class="form-control" placeholder="Tìm tên sản phẩm..." />
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-7 col-md-4">
+                            <select id="ddlCategory" class="form-select"></select>
+                        </div>
+                        <div class="col-12 col-sm-5 col-md-3 d-flex gap-2">
+                            <button type="button" id="btnFilter" class="btn btn-primary flex-fill fw-semibold">Tìm</button>
+                            <button type="button" id="btnReset" class="btn btn-outline-secondary flex-fill">Tất cả</button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-2 border-top">
+                        <div class="btn-group btn-group-sm w-100 w-sm-auto" role="group" aria-label="Bộ lọc nhanh">
+                            <button type="button" class="btn btn-outline-primary active flex-fill" data-quick-filter="all" onclick="window.CartPage.applyQuickFilter('all', this)">Tất cả</button>
+                            <button type="button" class="btn btn-outline-primary flex-fill" data-quick-filter="instock" onclick="window.CartPage.applyQuickFilter('instock', this)">Còn hàng</button>
+                            <button type="button" class="btn btn-outline-primary flex-fill" data-quick-filter="selected" onclick="window.CartPage.applyQuickFilter('selected', this)">Đã chọn (<span data-cart-line-count>0</span>)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lưới sản phẩm: 2 cột trên điện thoại, 3 cột trên tablet, 4 cột trên desktop -->
+                <div id="shopGridSection" class="row g-2 g-sm-3 mb-4"></div>
+            </main>
+
+            <div id="appFooterMount"></div>
+        </div>
+    </div>
+
+    <!-- Thanh tổng tiền cố định ở đáy màn hình -->
+    <div id="cartStickyBar" class="cart-sticky-bar">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+                <div class="small text-muted">
+                    Đã chọn <strong class="text-dark" data-cart-line-count>0</strong> loại (<strong class="text-dark" data-cart-total-qty>0</strong> SP)
+                </div>
+                <div class="cart-total-amount" data-cart-total-amount>0 đ</div>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm px-2 px-sm-3" onclick="window.ClothesShopCart && window.ClothesShopCart.printReceipt()" title="In phiếu tạm tính">
+                    <i class="bi bi-printer"></i>
+                    <span class="d-none d-sm-inline ms-1">In phiếu</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#cartSummaryModal">
+                    <i class="bi bi-receipt me-1"></i>Xem chi tiết
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal chi tiết tính tiền & lưu hóa đơn -->
+    <div class="modal fade" id="cartSummaryModal" tabindex="-1" aria-labelledby="cartSummaryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="cartSummaryModalLabel">
+                        <i class="bi bi-calculator-fill text-primary me-2"></i>Chi tiết tính tiền sản phẩm
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body" id="cartSummaryModalBody"></div>
+                <div class="modal-footer flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-danger me-auto" onclick="window.CartPage.clearCartOnCartPage()">
+                        <i class="bi bi-trash3 me-1"></i>Xóa tất cả
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.ClothesShopCart && window.ClothesShopCart.printReceipt()">
+                        <i class="bi bi-printer me-1"></i>In phiếu tạm tính
+                    </button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal lịch sử hóa đơn đã lưu -->
+    <div class="modal fade" id="orderHistoryModal" tabindex="-1" aria-labelledby="orderHistoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="orderHistoryModalLabel">
+                        <i class="bi bi-clock-history text-success me-2"></i>Lịch sử hóa đơn
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body bg-light" id="orderHistoryBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appBottomNavMount"></div>
+
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/db.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/layout.js"></script>
+    <script src="./js/page-cart.js"></script>
+</body>
+</html>

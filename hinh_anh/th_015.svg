@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fee2e2"/>
+    </linearGradient>
+    <linearGradient id="item" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="24" fill="url(#bg)"/>
+  <ellipse cx="150" cy="258" rx="74" ry="11" fill="#0f172a" opacity="0.1"/>
+  <rect x="132" y="34" width="36" height="22" rx="5" fill="#450a0a"/>
+  <path d="M132 56 L118 90 Q100 108 100 132 L100 236 Q100 250 116 250 L184 250 Q200 250 200 236 L200 132 Q200 108 182 90 L168 56 Z" fill="url(#item)" stroke="#450a0a" stroke-width="3"/>
+  <rect x="110" y="106" width="12" height="128" rx="6" fill="#ffffff" opacity="0.26"/>
+  <rect x="100" y="138" width="100" height="62" fill="#ffffff" opacity="0.95"/>
+  <rect x="100" y="138" width="100" height="10" fill="#f59e0b"/>
+  <text x="150" y="170" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="900" fill="#450a0a">CHINSU</text>
+  <text x="150" y="190" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#475569">Nước tương</text>
+  <rect x="206" y="18" width="76" height="28" rx="14" fill="#ffffff" opacity="0.92"/>
+  <text x="244" y="37" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#450a0a">500ml</text>
+</svg>

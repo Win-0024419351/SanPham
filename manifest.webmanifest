@@ -1,0 +1,32 @@
+{
+  "name": "Tạp Hoá 24H - Quản lý & Tính tiền",
+  "short_name": "Tạp Hoá 24H",
+  "description": "Quản lý hàng tạp hoá, tồn kho, loại hàng và tính tiền chọn mua offline ngay trên điện thoại",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b2218",
+  "theme_color": "#059669",
+  "lang": "vi",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

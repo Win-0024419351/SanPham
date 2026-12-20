@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tạp Hoá 24H" />
+    <title>Quản lý Hàng tạp hoá - Tạp Hoá 24H</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+
+    <link href="./bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="./css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <div id="appSidebarMount"></div>
+
+        <div class="app-main">
+            <div id="appTopbarMount"></div>
+
+            <main class="app-content">
+                <!-- Hộp thông báo kết quả -->
+                <div id="pnlAlert" class="alert alert-dismissible fade show d-none mb-4" role="alert">
+                    <span id="litAlertMessage"></span>
+                    <button type="button" class="btn-close" onclick="document.getElementById('pnlAlert').classList.add('d-none')" aria-label="Đóng"></button>
+                </div>
+
+                <!-- 4 thẻ thống kê nhanh KPI -->
+                <div class="row g-2 g-sm-3 mb-3 mb-md-4">
+                    <div class="col-6 col-xl-3">
+                        <div class="kpi-card d-flex align-items-center justify-content-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-muted small fw-medium">Tổng sản phẩm</div>
+                                <div class="fs-5 fw-bold mt-1" id="lblTotalProducts">0</div>
+                            </div>
+                            <span class="kpi-icon bg-primary-subtle text-primary flex-shrink-0">
+                                <i class="bi bi-box-seam"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="kpi-card d-flex align-items-center justify-content-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-muted small fw-medium text-truncate">Tổng SL tồn</div>
+                                <div class="fs-5 fw-bold mt-1" id="lblTotalStock">0</div>
+                            </div>
+                            <span class="kpi-icon bg-success-subtle text-success flex-shrink-0">
+                                <i class="bi bi-stack"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <a href="#productListSection" class="kpi-card kpi-card-link d-flex align-items-center justify-content-between gap-2" title="Đi tới danh sách sản phẩm">
+                            <div class="min-w-0">
+                                <div class="text-muted small fw-medium text-truncate">Số loại hàng</div>
+                                <div class="fs-5 fw-bold mt-1" id="lblTotalCategories">0</div>
+                            </div>
+                            <span class="kpi-icon bg-info-subtle text-info flex-shrink-0">
+                                <i class="bi bi-tags"></i>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="kpi-card d-flex align-items-center justify-content-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-muted small fw-medium text-truncate">Giá trị tồn</div>
+                                <div class="fs-6 fw-bold mt-1 kpi-value-money" id="lblInventoryValue">0 đ</div>
+                            </div>
+                            <span class="kpi-icon bg-warning-subtle text-warning flex-shrink-0">
+                                <i class="bi bi-currency-dollar"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lối tắt trên điện thoại -->
+                <div class="d-flex flex-wrap gap-2 mb-3 d-md-none">
+                    <a href="./cart.html" class="btn btn-primary btn-sm flex-fill fw-semibold py-2">
+                        <i class="bi bi-cart-check me-1"></i>Chọn mua (Dạng thẻ)
+                    </a>
+                    <a href="#productListSection" class="btn btn-outline-primary btn-sm flex-fill fw-semibold py-2">
+                        <i class="bi bi-list-check me-1"></i>Danh sách &amp; Tính tiền
+                    </a>
+                </div>
+
+                <!-- Form Thêm mới / Cập nhật sản phẩm -->
+                <div id="productFormCard" class="card-elevated mb-4 scroll-anchor">
+                    <div class="card-header bg-white border-bottom px-3 px-md-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2 rounded-top-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-pencil-square text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold" id="lblFormTitle">Thêm sản phẩm mới</h5>
+                        </div>
+                        <span id="lblFormModeBadge" class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">Chế độ: Thêm mới</span>
+                    </div>
+
+                    <form id="productForm" class="card-body p-3 p-md-4" novalidate>
+                        <div id="vsProductForm" class="alert alert-danger py-2 px-3 mb-3 small d-none"></div>
+
+                        <div class="row g-3">
+                            <div class="col-lg-9">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="txtFullName" class="form-label fw-semibold">
+                                            Tên sản phẩm <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" id="txtFullName" class="form-control" maxlength="100"
+                                               placeholder="Ví dụ: Mì Hảo Hảo Tôm Chua Cay" />
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="ddlCategory" class="form-label fw-semibold">
+                                            Loại hàng <span class="text-danger">*</span>
+                                        </label>
+                                        <select id="ddlCategory" class="form-select"></select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="txtPrice" class="form-label fw-semibold">
+                                            Giá tiền (VNĐ) <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="number" id="txtPrice" class="form-control" min="1" max="999999999" step="100" placeholder="Ví dụ: 4500" inputmode="numeric" />
+                                            <span class="input-group-text">đ</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="txtStockQuantity" class="form-label fw-semibold">
+                                            Số lượng <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="number" id="txtStockQuantity" class="form-control" min="0" max="1000000" step="1" placeholder="Ví dụ: 20" inputmode="numeric" />
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="txtDescription" class="form-label fw-semibold">Mô tả sản phẩm</label>
+                                        <textarea id="txtDescription" rows="2" class="form-control" placeholder="Khối lượng, quy cách đóng gói, hương vị..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <label for="fuImage" class="form-label fw-semibold">
+                                    Ảnh sản phẩm <span id="lblImageRequired" class="text-danger">*</span>
+                                </label>
+                                <div class="d-flex flex-column align-items-center gap-2 p-3 border rounded-3 bg-light">
+                                    <div class="image-preview-box">
+                                        <img id="imgPreview" src="./hinh_anh/no-image.svg" alt="Xem trước ảnh" onerror="this.onerror=null;this.src='./hinh_anh/no-image.svg';" />
+                                    </div>
+                                    <input type="file" id="fuImage" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.gif,.webp,image/*" />
+                                    <small class="text-muted text-center" style="font-size: 0.75rem;">
+                                        Hỗ trợ chụp/chọn ảnh (tự nén &amp; lưu IndexedDB)
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+                            <button type="submit" id="btnSave" class="btn btn-primary px-4 fw-semibold flex-fill flex-sm-grow-0">Thêm sản phẩm</button>
+                            <button type="button" id="btnCancelEdit" class="btn btn-outline-secondary px-3 flex-fill flex-sm-grow-0 d-none">Hủy chỉnh sửa</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Bảng danh sách sản phẩm -->
+                <div id="productListSection" class="card-elevated scroll-anchor">
+                    <div class="card-header bg-white border-bottom px-3 px-md-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2 rounded-top-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-table text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold">Danh sách sản phẩm</h5>
+                            <span id="lblResultCount" class="badge bg-secondary-subtle text-dark rounded-pill ms-1">0 sản phẩm</span>
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2 w-100 w-lg-auto justify-content-lg-end">
+                            <div class="input-group input-group-sm filter-search-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="txtSearch" class="form-control" placeholder="Tìm tên sản phẩm..." />
+                            </div>
+                            <select id="ddlFilterCategory" class="form-select form-select-sm filter-category-select"></select>
+                            <div class="d-flex gap-2 w-100 w-md-auto" style="max-width: 100%;">
+                                <button type="button" id="btnSearch" class="btn btn-sm btn-outline-primary flex-fill flex-md-grow-0">Tìm kiếm</button>
+                                <button type="button" id="btnResetFilter" class="btn btn-sm btn-outline-secondary flex-fill flex-md-grow-0">Tất cả</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh tóm tắt tính tiền -->
+                    <div class="px-3 px-md-4 py-2 bg-light border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div class="d-flex flex-wrap align-items-center gap-2 small">
+                            <i class="bi bi-calculator text-primary fs-6"></i>
+                            <span class="fw-medium">Đã chọn:</span>
+                            <span class="badge bg-primary-subtle text-primary px-2 py-1">
+                                <span data-cart-line-count>0</span> loại &bull; <span data-cart-total-qty>0</span> SP
+                            </span>
+                            <span class="text-muted d-none d-sm-inline">|</span>
+                            <span>Tổng tiền: <strong class="text-danger fs-6" data-cart-total-amount>0 đ</strong></span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 w-100 w-md-auto">
+                            <button type="button" class="btn btn-sm btn-primary flex-fill flex-md-grow-0" data-bs-toggle="modal" data-bs-target="#cartSummaryModal">
+                                <i class="bi bi-receipt me-1"></i>Chi tiết
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger flex-fill flex-md-grow-0" onclick="window.ProductsPage.clearSelectedCartConfirm()">
+                                <i class="bi bi-x-circle me-1"></i>Bỏ chọn
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                        <div class="table-responsive mobile-card-wrap">
+                            <table class="table table-hover align-middle mb-0 mobile-card-table">
+                                <thead class="grid-header-row">
+                                    <tr>
+                                        <th style="width:50px;" class="ps-3 text-center">
+                                            <input type="checkbox" id="chkSelectAllPage" class="select-product-checkbox" title="Chọn tất cả sản phẩm còn hàng ở trang này" onchange="window.ProductsPage.toggleSelectAllOnPage(this)" />
+                                        </th>
+                                        <th style="width:68px;">Mã</th>
+                                        <th style="width:88px;">Ảnh</th>
+                                        <th>Tên sản phẩm</th>
+                                        <th style="width:135px;">Loại hàng</th>
+                                        <th style="width:120px;">Đơn giá</th>
+                                        <th style="width:130px;">SL mua</th>
+                                        <th style="width:125px;">Thành tiền</th>
+                                        <th style="width:95px;">Tồn kho</th>
+                                        <th style="width:148px;" class="pe-3 text-end">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div id="productsPager" class="grid-pager-list bg-white border-top d-none"></div>
+                    </div>
+                </div>
+            </main>
+
+            <div id="appFooterMount"></div>
+        </div>
+    </div>
+
+    <!-- Thanh tổng tiền nổi cố định ở đáy màn hình -->
+    <div id="cartStickyBar" class="cart-sticky-bar d-none">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+                <div class="small text-muted">
+                    Đã chọn <strong class="text-dark" data-cart-line-count>0</strong> loại (<strong class="text-dark" data-cart-total-qty>0</strong> sản phẩm)
+                </div>
+                <div class="cart-total-amount" data-cart-total-amount>0 đ</div>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-danger btn-sm px-2 px-sm-3" onclick="window.ProductsPage.clearSelectedCartConfirm()">
+                    <i class="bi bi-trash3"></i>
+                    <span class="d-none d-sm-inline ms-1">Xóa chọn</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#cartSummaryModal">
+                    <i class="bi bi-receipt me-1"></i>Chi tiết &amp; Tính tiền
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal chi tiết sản phẩm chọn mua -->
+    <div class="modal fade" id="cartSummaryModal" tabindex="-1" aria-labelledby="cartSummaryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="cartSummaryModalLabel">
+                        <i class="bi bi-calculator-fill text-primary me-2"></i>Chi tiết sản phẩm chọn mua
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body" id="cartSummaryModalBody"></div>
+                <div class="modal-footer flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-danger me-auto" onclick="window.ProductsPage.clearSelectedCartConfirm()">
+                        <i class="bi bi-trash3 me-1"></i>Xóa tất cả
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.ClothesShopCart && window.ClothesShopCart.printReceipt()">
+                        <i class="bi bi-printer me-1"></i>In phiếu tạm tính
+                    </button>
+                    <a href="./cart.html" class="btn btn-outline-primary">
+                        <i class="bi bi-grid me-1"></i>Mở trang Chọn mua
+                    </a>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appBottomNavMount"></div>
+
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/db.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/layout.js"></script>
+    <script src="./js/page-products.js"></script>
+</body>
+</html>
