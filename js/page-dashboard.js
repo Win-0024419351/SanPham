@@ -23,7 +23,7 @@
         var tbody = document.getElementById("recentProductsBody");
         if (tbody) {
             if (recent.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Chưa có sản phẩm nào.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Chưa có sản phẩm nào.</td></tr>';
             } else {
                 tbody.innerHTML = recent.map(function (p) {
                     var imgSrc = window.TapHoaDB.resolveImageUrl(p.image_url);
@@ -36,6 +36,13 @@
                         '  <td data-label="Loại hàng"><span class="badge bg-primary-subtle text-primary fw-medium px-2 py-1">' + esc(p.category_name) + '</span></td>' +
                         '  <td class="fw-bold text-danger text-nowrap" data-label="Giá tiền">' + fmt(p.price) + '</td>' +
                         '  <td data-label="Số lượng">' + p.stock_quantity + '</td>' +
+                        '  <td class="pe-md-4 text-end text-nowrap cell-actions" data-label="Thao tác">' +
+                        '    <div class="d-inline-flex gap-1">' +
+                        '      <button type="button" class="btn btn-sm btn-outline-danger" onclick="window.DashboardPage.deleteProduct(' + p.product_id + ')" title="Xóa sản phẩm">' +
+                        '        <i class="bi bi-trash me-1"></i>Xóa' +
+                        '      </button>' +
+                        '    </div>' +
+                        '  </td>' +
                         '</tr>'
                     );
                 }).join("");
@@ -48,7 +55,7 @@
         var ordersBody = document.getElementById("recentOrdersBody");
         if (ordersBody) {
             if (recentOrders.length === 0) {
-                ordersBody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Chưa có hóa đơn nào.</td></tr>';
+                ordersBody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Chưa có hóa đơn nào.</td></tr>';
             } else {
                 ordersBody.innerHTML = recentOrders.map(function (o) {
                     return (
@@ -60,13 +67,52 @@
                         '  </td>' +
                         '  <td class="small text-muted" data-label="Ngày lập">' + esc(o.orderdate || "") + '</td>' +
                         '  <td class="fw-bold text-danger text-nowrap" data-label="Tổng tiền">' + fmt(o.total_amount) + '</td>' +
-                        '  <td class="pe-md-4 text-end" data-label="Trạng thái">' + statusBadge(o.status) + '</td>' +
+                        '  <td data-label="Trạng thái">' + statusBadge(o.status) + '</td>' +
+                        '  <td class="pe-md-4 text-end text-nowrap cell-actions" data-label="Thao tác">' +
+                        '    <div class="d-inline-flex gap-1">' +
+                        '      <button type="button" class="btn btn-sm btn-outline-danger" onclick="window.DashboardPage.deleteOrder(' + o.order_id + ')" title="Xóa hóa đơn">' +
+                        '        <i class="bi bi-trash me-1"></i>Xóa' +
+                        '      </button>' +
+                        '    </div>' +
+                        '  </td>' +
                         '</tr>'
                     );
                 }).join("");
             }
         }
     }
+
+    function deleteProduct(productId) {
+        var prod = window.TapHoaDB.getProductById(productId);
+        if (!prod) return;
+        if (!window.confirm('Bạn có chắc chắn muốn xóa sản phẩm "' + prod.fullname + '" không?')) {
+            return;
+        }
+        try {
+            window.TapHoaDB.deleteProduct(productId);
+            window.ClothesShopCart.removeItem(productId);
+            window.TapHoaLayout.showToast('Đã xóa sản phẩm <strong>' + esc(prod.fullname) + '</strong>.', "success");
+        } catch (err) {
+            window.TapHoaLayout.showToast("Không xóa được sản phẩm: " + esc(err && err.message ? err.message : err), "danger");
+        }
+    }
+
+    function deleteOrder(orderId) {
+        if (!window.confirm("Xóa hóa đơn #" + orderId + " khỏi lịch sử trên máy này?")) {
+            return;
+        }
+        try {
+            window.TapHoaDB.deleteOrder(orderId);
+            window.TapHoaLayout.showToast("Đã xóa hóa đơn #" + orderId + ".", "success");
+        } catch (err) {
+            window.TapHoaLayout.showToast("Không xóa được hóa đơn: " + esc(err && err.message ? err.message : err), "danger");
+        }
+    }
+
+    window.DashboardPage = {
+        deleteProduct: deleteProduct,
+        deleteOrder: deleteOrder
+    };
 
     document.addEventListener("DOMContentLoaded", function () {
         window.TapHoaLayout.init("home", '<i class="bi bi-speedometer2 me-2 text-primary"></i>Tổng quan tiệm tạp hoá');

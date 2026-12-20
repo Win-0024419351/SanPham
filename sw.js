@@ -1,5 +1,5 @@
 // Đổi số phiên bản mỗi khi sửa code để điện thoại tải bản mới
-const CACHE = 'taphoa24h-v1';
+const CACHE = 'taphoa24h-v2';
 
 const CORE_FILES = [
   './',
